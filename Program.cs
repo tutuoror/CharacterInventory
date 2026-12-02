@@ -22,8 +22,10 @@ class Program
         int[] itemValues = { 25, 35, 70, 110 };
         int totalItems = 0;
         int totalValue = 0;
-        string mostExpensiveItem = "";
+        /*string mostExpensiveItem = "";
         int mostExpensiveValue = 0;
+        */
+        int mostExpensiveItemIndex = 0;
 
         for (int i = 0; i < itemNames.Length; i++)
         {
@@ -31,14 +33,20 @@ class Program
             totalItems += itemQuantities[i];
             totalValue += itemValues[i] * itemQuantities[i];
 
-            if (mostExpensiveValue < itemValues[i]) 
+
+            if (itemValues[i] > itemValues[mostExpensiveItemIndex]) ;
+            {
+                mostExpensiveItemIndex = i;
+            }
+            /*if (mostExpensiveValue < itemValues[i]) 
             {
                 mostExpensiveItem = itemNames[i];
                 mostExpensiveValue = itemValues[i];
-            }
+            }*/
         }
 
         Console.WriteLine(totalItems.ToString() + "-" + totalValue.ToString());
-        Console.WriteLine("Votre item le plus cher est : " + mostExpensiveItem + "-" + mostExpensiveValue.ToString());
+        //Console.WriteLine("Votre item le plus cher est : " + mostExpensiveItem + "-" + mostExpensiveValue.ToString());//
+        Console.WriteLine("item le plus chers - " + itemNames[mostExpensiveItemIndex]);
     }
 }
