@@ -17,6 +17,28 @@ class Program
 {
     static void Main(string[] args)
     {
-        
+        string[] itemNames = { "epee", "masse", "faux", "hallebarde" };
+        int[] itemQuantities = { 1, 2, 7, 5 };
+        int[] itemValues = { 25, 35, 70, 110 };
+        int totalItems = 0;
+        int totalValue = 0;
+        string mostExpensiveItem = "";
+        int mostExpensiveValue = 0;
+
+        for (int i = 0; i < itemNames.Length; i++)
+        {
+            Console.WriteLine(itemNames[i] + "-" + itemQuantities[i].ToString() + "-" + itemValues[i].ToString());
+            totalItems += itemQuantities[i];
+            totalValue += itemValues[i] * itemQuantities[i];
+
+            if (mostExpensiveValue < itemValues[i]) 
+            {
+                mostExpensiveItem = itemNames[i];
+                mostExpensiveValue = itemValues[i];
+            }
+        }
+
+        Console.WriteLine(totalItems.ToString() + "-" + totalValue.ToString());
+        Console.WriteLine("Votre item le plus cher est : " + mostExpensiveItem + "-" + mostExpensiveValue.ToString());
     }
 }
